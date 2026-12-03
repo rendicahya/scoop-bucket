@@ -10,13 +10,19 @@ validation steps. This file is the short version for maintenance work.
 
 ## Layout
 
-- `bucket/<app>.json`: one manifest per application. Currently only
-  `resik.json` (<https://github.com/rendicahya/resik>).
+- `bucket/<app>.json`: one manifest per application. Currently
+  `resik.json` (<https://github.com/rendicahya/resik>) and `anemon.json`
+  (<https://github.com/rendicahya/anemon>).
 - `bin/`: thin wrappers around Scoop's maintenance scripts (`test.ps1`,
   `checkver.ps1`, `checkurls.ps1`, `checkhashes.ps1`, `formatjson.ps1`).
 - `Scoop-Bucket.Tests.ps1`: loads Scoop's bucket test suite.
 - `.github/workflows/validate-manifests.yml`: runs that suite on Windows
   PowerShell 5.1 and PowerShell 7. Actions and Scoop are pinned to commit SHAs.
+- `.github/workflows/excavator.yml`: every 4 hours (and on demand) runs
+  `checkver`/`autoupdate` on all manifests and pushes
+  `<app>: Update to version <version>` commits. Usually no manual update is
+  needed after an upstream release; trigger it with
+  `gh workflow run excavator.yml` and check the resulting commit.
 
 ## Rules
 

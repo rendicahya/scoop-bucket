@@ -8,6 +8,7 @@ The bucket can host several independently maintained applications. Each applicat
 
 | Application | Description | Manifest |
 | --- | --- | --- |
+| [anemon](https://github.com/rendicahya/anemon) | Anemon: A network monitor. Shows live download/upload speed on the Windows taskbar. | [`anemon.json`](bucket/anemon.json) |
 | [resik](https://github.com/rendicahya/resik) | Analyze and reclaim disk space from Windows and developer-tool caches. | [`resik.json`](bucket/resik.json) |
 
 Every application in this bucket has a manifest file in the [`bucket/`](bucket/) directory, named `<app-name>.json`. The manifest is the source of truth for the current version; run `scoop info personal/<app-name>` to see it.
@@ -25,6 +26,7 @@ You can only install an application after its valid manifest has been added to t
 ```powershell
 scoop bucket add personal https://github.com/rendicahya/scoop-bucket
 scoop install personal/resik
+scoop install personal/anemon
 ```
 
 ## Usage
@@ -85,7 +87,7 @@ scoop bucket rm personal     # Remove this bucket from Scoop
 - Each application keeps its own source code, issue tracker, and release process in its own repository.
 - Each manifest in `bucket/` points to a real release artifact published by that upstream repository. For example, it might point to a ZIP or EXE file attached to a GitHub release.
 - Each manifest pins the artifact's SHA-256 hash. Scoop checks the hash before installing, so a changed or corrupted download won't install.
-- A manifest's `version` matches the upstream release it points to. When an application publishes a new release, its manifest here is updated to the new version, URL, and hash.
+- A manifest's `version` matches the upstream release it points to. When an application publishes a new release, its manifest here is updated to the new version, URL, and hash, automatically within about 4 hours by the Excavator workflow.
 - This repository doesn't contain application binaries or source code.
 
 ## Reporting issues
@@ -108,7 +110,7 @@ Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the follow
 scoop-bucket/
 ├── bucket/                  # Scoop manifests, one <app-name>.json per application
 ├── bin/                     # Thin wrappers around Scoop's maintenance scripts
-├── .github/workflows/       # Manifest validation on pushes and pull requests
+├── .github/workflows/       # Manifest validation, and Excavator for automatic updates
 ├── Scoop-Bucket.Tests.ps1   # Entry point for Scoop's bucket test suite
 ├── CONTRIBUTING.md
 ├── LICENSE
