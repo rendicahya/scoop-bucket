@@ -1,0 +1,27 @@
+# Checks every manifest in bucket/ for a new upstream release (via its
+# "checkver") and, when one is found, rewrites version, URL, and hash through
+# its "autoupdate" and pushes the commit to main. Runs every 4 hours and on
+# demand.
+name: Excavator
+
+on:
+  schedule:
+    - cron: '20 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  excavate:
+    name: Excavate
+    runs-on: windows-latest
+    steps:
+      - name: Check out bucket
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Excavate
+        uses: ScoopInstaller/GithubActions@5bceeda181721d9d10a18fdcc3ddca6f33467ae6 # v3.0.0
+        env:
+          SKIP_UPDATED: '1'
+          THROW_ERROR: '1'

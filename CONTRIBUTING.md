@@ -212,3 +212,12 @@ The workflow has read-only repository permissions, needs no secrets, and doesn't
 - Scoop's validator uses Newtonsoft.Json.Schema, which allows 1,000 free schema validations per hour. If that limit is reached, the affected tests are reported as **skipped**, not failed. Check the test output if you see skipped tests.
 
 **Maintaining the workflow:** GitHub Actions are pinned to full commit SHAs, and the Scoop test suite is pinned to a release commit. To update them, look up the commit for the new release tag, review the release notes, and update the SHA and the version comment together.
+
+## Automatic updates (Excavator)
+
+The [`.github/workflows/excavator.yml`](.github/workflows/excavator.yml) workflow runs every 4 hours and on demand (**Actions** > **Excavator** > **Run workflow**, or `gh workflow run excavator.yml`). It uses [ScoopInstaller/GithubActions](https://github.com/ScoopInstaller/GithubActions) to run Scoop's `checkver` on every manifest. When an upstream release is newer than the manifest, it applies the manifest's `autoupdate` (new `version`, `url`, and `hash`) and pushes a commit `<app-name>: Update to version <version>` to `main`.
+
+- Only manifests with both `checkver` and `autoupdate` are updated.
+- Where the upstream release publishes a `.sha256` file, `autoupdate` should read the hash from it; otherwise Excavator downloads the artifact and hashes it.
+- The workflow needs `contents: write` to push and uses the built-in `GITHUB_TOKEN`; no secrets are required. Commits pushed with that token don't trigger **Validate manifests**, so run it on demand if a change looks unusual.
+- A manual update is still possible at any time with the [workflow](#workflow) above.
