@@ -9,6 +9,7 @@ The bucket can host several independently maintained applications. Each applicat
 | Application | Description | Manifest |
 | --- | --- | --- |
 | [anemon](https://github.com/rendicahya/anemon) | Anemon: A network monitor. Shows live download/upload speed on the Windows taskbar. | [`anemon.json`](bucket/anemon.json) |
+| [statusline](https://github.com/rendicahya/statusline) | Fast Claude Code status line showing working directory, model, context, and rate-limit pace. | [`statusline.json`](bucket/statusline.json) |
 | [resik](https://github.com/rendicahya/resik) | Analyze and reclaim disk space from Windows and developer-tool caches. | [`resik.json`](bucket/resik.json) |
 
 Every application in this bucket has a manifest file in the [`bucket/`](bucket/) directory, named `<app-name>.json`. The manifest is the source of truth for the current version; run `scoop info personal/<app-name>` to see it.

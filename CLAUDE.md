@@ -11,8 +11,9 @@ validation steps. This file is the short version for maintenance work.
 ## Layout
 
 - `bucket/<app>.json`: one manifest per application. Currently
-  `resik.json` (<https://github.com/rendicahya/resik>) and `anemon.json`
-  (<https://github.com/rendicahya/anemon>).
+  `resik.json` (<https://github.com/rendicahya/resik>), `anemon.json`
+  (<https://github.com/rendicahya/anemon>), and `statusline.json`
+  (<https://github.com/rendicahya/statusline>).
 - `bin/`: thin wrappers around Scoop's maintenance scripts (`test.ps1`,
   `checkver.ps1`, `checkurls.ps1`, `checkhashes.ps1`, `formatjson.ps1`).
 - `Scoop-Bucket.Tests.ps1`: loads Scoop's bucket test suite.
