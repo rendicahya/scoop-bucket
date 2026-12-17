@@ -1,12 +1,12 @@
 {
-    "version": "0.1.11",
+    "version": "0.1.12",
     "description": "Anemon: A network monitor. Shows live download/upload speed on the Windows taskbar.",
     "homepage": "https://github.com/rendicahya/anemon",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/rendicahya/anemon/releases/download/v0.1.11/anemon-0.1.11-x86_64-pc-windows-msvc.zip",
-            "hash": "88abb0abf40e527f3478fb4473ec1fc903e7deeffe29df5133e5a83aefa47eb1"
+            "url": "https://github.com/rendicahya/anemon/releases/download/v0.1.12/anemon-0.1.12-x86_64-pc-windows-msvc.zip",
+            "hash": "2c9410fad55dbc25fb8bcb2c8a3a075d4734e5e22c91ba6277524c793fbea2da"
         }
     },
     "shortcuts": [
